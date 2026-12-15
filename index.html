@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Inventory Brain — No-Login Demo</title>
+<meta name="description" content="See the full loop without an account: receipt in, expiring-first Cook Tonight, one Grab-1 unlock, and a grocery list that never auto-orders.">
+<style>
+:root{--bg:#0f1a14;--card:#16261c;--ink:#eef6f0;--mut:#a9c2b2;--acc:#7ee2a0;--acc2:#ffd479;--line:#2a4433;--user:#1d3a28}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 16px;line-height:1.5}
+.badge{display:inline-block;background:var(--user);border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:320px}
+.msg{max-width:88%;padding:12px 14px;border-radius:14px;line-height:1.55;white-space:pre-wrap}
+.user{align-self:flex-end;background:var(--user);border:1px solid var(--line)}
+.agent{align-self:flex-start;background:#101d15;border:1px solid var(--line)}
+.agent b{color:var(--acc)}.warn{color:var(--acc2);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{background:var(--acc);color:#0b1710;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button:disabled{opacity:.35;cursor:default}
+.note{color:var(--mut);font-size:14px;line-height:1.6;margin-top:20px}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile h3{margin:0 0 6px;font-size:16px;color:var(--acc)}.tile p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">No login needed · sample household</span>
+<h1>Kitchen Inventory Brain</h1>
+<p class="sub">One shared kitchen brain for the household. It answers three questions: <b>What expires first?</b> <b>What do we cook tonight?</b> <b>What one item unlocks another meal?</b> The grocery list is prepared for your confirmation — it is <b>never auto-ordered</b>.</p>
+
+<div class="grid">
+<div class="tile"><h3>1 · Receipt in</h3><p>Paste a receipt or type what you bought. Expiry dates are estimated and labeled as estimates.</p></div>
+<div class="tile"><h3>2 · Cook Tonight</h3><p>Expiring-first recipes from what you already have. Simple, staple-based, no exotic ingredients.</p></div>
+<div class="tile"><h3>3 · Grab-1 unlock</h3><p>One extra item that turns leftovers into another full meal.</p></div>
+<div class="tile"><h3>4 · Confirmed list</h3><p>Edit, add, or delete — then you confirm. Nothing is ordered, scheduled, or paid automatically.</p></div>
+</div>
+
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="controls">
+<button id="next">▶ Run the demo</button>
+<button id="reset" class="secondary">Start over</button>
+</div>
+
+<p class="note">This page is a no-login walkthrough with sample data so reviewers can see the full loop without an account. The live agent runs on Fetch.ai ASI:One:
+<a href="https://agentverse.ai/agents/details/agent1q2yl8fe04psslv6p8a0rghe068zspuqauuh9ksnz8rkyrsfrhkatwj9a0rk/profile">Agentverse profile</a> ·
+<a href="https://asi1.ai/ai/agent1q2yl8fe04psslv6p8a0rk">Chat with the agent</a> (ASI:One sign-in).
+Starter prompt for the live agent: <i>“2 people. Chicken expiring tomorrow, rice, broccoli, eggs, cheese. What do we cook tonight?”</i></p>
+</div>
+<script>
+const steps=[
+{who:"user",text:"2 people sharing this kitchen. Receipt: spinach, eggs, milk, rice, pasta, cheese, chicken."},
+{who:"agent",html:"<b>Saved:</b> spinach (expires today), chicken (tomorrow), eggs (tomorrow), milk (in 2 days), cheese, rice, pasta.\nExpiry dates are estimates — tell me any that are wrong and I’ll fix them.\n<span class='warn'>Use first: spinach today, then chicken + eggs tomorrow.</span>"},
+{who:"user",text:"What do we cook tonight?"},
+{who:"agent",html:"<b>Cook Tonight — expiring first</b>\n1. <b>Spinach &amp; egg pasta</b> — uses spinach (today), eggs (tomorrow), pasta, cheese. 15 minutes.\n2. <b>Chicken rice bowl</b> — saves chicken for tomorrow’s deadline if you’d rather cook it then.\nAssumptions named, not invented: oil, salt, pepper. No other ingredients needed for option 1."},
+{who:"user",text:"I don't know. Surprise me — and what's the one item worth grabbing?"},
+{who:"agent",html:"<b>Don’t-know mode:</b> going with spinach &amp; egg pasta tonight — it clears the two soonest expiries.\n<b>Grab-1 unlock: canned chickpeas.</b> With rice + spinach stems + cheese already here, that one can becomes tomorrow’s chickpea-spinach rice, so the chicken can stretch to lunch instead."},
+{who:"user",text:"Make my grocery list."},
+{who:"agent",html:"<b>Grocery list — for your confirmation</b>\n• Canned chickpeas ×1 (Grab-1 unlock)\n• Milk ×1 (runs out in 2 days)\n• Spinach ×1 (only if you want it again this week)\nReply <b>edit</b>, <b>add</b>, or <b>delete</b> to change it, or <b>confirm</b> to lock it.\n<span class='warn'>I never auto-order, schedule, or pay — confirming just finalizes your list.</span>"},
+{who:"user",text:"Delete the spinach, confirm."},
+{who:"agent",html:"<b>Confirmed list:</b> canned chickpeas ×1, milk ×1.\nSpinach removed. Nothing ordered — take this list to whichever store or pickup service you already use. ✅"}
+];
+let i=0;const chat=document.getElementById('chat'),next=document.getElementById('next');
+function add(s){const d=document.createElement('div');d.className='msg '+s.who;if(s.html)d.innerHTML=s.html;else d.textContent=s.text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+next.onclick=()=>{if(i<steps.length){add(steps[i++]);next.textContent=i<steps.length?'Next step →':'Demo complete ✓';if(i>=steps.length)next.disabled=true;}};
+document.getElementById('reset').onclick=()=>{i=0;chat.innerHTML='';next.disabled=false;next.textContent='▶ Run the demo';};
+</script>
+</body>
+</html>
